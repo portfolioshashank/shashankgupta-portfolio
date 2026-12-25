@@ -86,7 +86,7 @@ h1 em{font-family:"DM Serif Display";font-style:italic;font-weight:400;backgroun
 
 /* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.025);padding:18px 0;transform:rotate(-.6deg) scale(1.02)}
-.mtrack{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.mtrack{display:flex;gap:0;width:max-content;animation:scroll 38s linear infinite}
 .marquee:hover .mtrack{animation-play-state:paused}
 .mtrack span{font-family:"Space Grotesk";font-size:19px;font-weight:600;letter-spacing:.04em;padding:0 22px;white-space:nowrap;color:var(--mut)}
 .mtrack span i{font-style:normal;color:var(--amber);padding-right:44px}
@@ -396,9 +396,9 @@ a.handle:hover,a.handle:focus-visible{color:var(--amber)}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* marquee content (duplicated for a seamless loop) */
-const items = ['Video Editing','Motion Graphics','AI Microdramas','AI Video Ads','Root Labs','Oolka','@mukul0007','@lakhimpuranooptvs','Reels & Shorts','Product Films','Photography'];
+const items = ['Video Editing','Motion Graphics','AI Microdramas','AI Video Ads','Reels & Shorts','Product Films','Photography'];
 const half = items.map(t=>t.startsWith('@')?`<span><a href="https://instagram.com/${t.slice(1)}" target="_blank" rel="noopener">${t}</a><i>✦</i></span>`:`<span>${t}<i>✦</i></span>`).join('');
-document.getElementById('mtrack').innerHTML = half + half;
+document.getElementById('mtrack').innerHTML = half.repeat(4);
 
 /* staggered reveals */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.1});
